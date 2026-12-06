@@ -82,6 +82,16 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offse
 .prose ul{margin:0 0 1.5em 1.1em}
 .prose li{margin-bottom:.6em}
 .prose strong{font-weight:600}
+.prose h3{font-size:clamp(21px,3vw,26px);font-weight:700;letter-spacing:-.018em;margin:1.8em 0 .7em}
+.timeline{list-style:none;margin-left:0 !important}
+.timeline li{margin-bottom:1em;padding-left:18px;border-left:2px solid var(--line)}
+.prose-rtl .timeline li{padding-left:0;padding-right:18px;border-left:0;border-right:2px solid var(--line)}
+.prose table{width:100%;border-collapse:collapse;margin:0 0 1.8em;font-size:15.5px;line-height:1.5}
+.prose th{text-align:left;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+  padding:10px 12px;border-bottom:2px solid var(--line)}
+.prose td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+.prose td:first-child{font-weight:600}
+@media (max-width:640px){.prose table{font-size:14px}.prose th,.prose td{padding:8px}}
 .divider{max-width:680px;margin:36px auto;border:0;border-top:1px solid var(--line)}
 .prose-rtl{direction:rtl;text-align:right}
 .prose-rtl ul{margin:0 1.1em 1.5em 0}

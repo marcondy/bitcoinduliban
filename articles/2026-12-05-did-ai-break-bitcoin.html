@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Did AI Just Break Bitcoin? The Five Days That Shook the Market — Timeline, Facts, and Your Options — Bitcoin du Liban</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a class="wordmark" href="../"><span class="coin"></span><span> Bitcoin du Liban</span></a>
+  <div class="nav-links">
+    <a href="../">Home</a>
+    <a href="../digests.html">Digests</a>
+    <a href="../#essays">Essays</a>
+    <a href="../#guides">Guides</a>
+    <a href="../#arabic">بالعربي</a>
+    <a href="../about.html">About</a>
+  </div>
+</div></nav>
+<div class="article-hero reveal in">
+  <div class="kicker">Feature · Bitcoin &amp; cryptography</div>
+  <h1>Did AI Just Break Bitcoin? The Five Days That Shook the Market — Timeline, Facts, and Your Options</h1>
+  <div class="meta">By Marco · <span class="tag">Feature</span> · December 5, 2026 · 8 min read</div>
+</div>
+<div class="prose">
+  <p><strong>Short answer: no. Nothing was broken.</strong> But for five days the headlines said otherwise, bitcoin fell from around $60,000 to a low near $41,300, and the largest liquidation cascades in months wiped out leveraged positions. Behind the noise sits a real story: artificial intelligence is accelerating cryptography research, governments and browsers are moving deadlines up, and bitcoin developers are responding faster than ever. Here is the full week, laid out chronologically, followed by the honest pros and cons of each path forward.</p>
+
+  <h3>The one fact that matters first</h3>
+  <p>Bitcoin signs transactions with a curve called <strong>secp256k1</strong>. The curve at the center of this week's scare is <strong>P-256</strong>, a different curve used to secure web traffic, certificates and government systems. They are not interchangeable: a weakness in one does not automatically transfer to the other. Bitcoin's hashing (SHA-256) was never part of the discussion. As of today, no paper, no demonstration and no stolen coin exists — for any curve.</p>
+
+  <h3>The timeline</h3>
+  <ul class="timeline">
+    <li><strong>November 30</strong> — An AI lab publishes research papers, including a theoretical result against lattice-based "post-quantum" cryptography. Impractical in the real world, but a signal of what AI-assisted research can now find. The results are shared privately with the US government.</li>
+    <li><strong>December 2</strong> — The US National Security Agency, with CISA and the White House cyber office, publishes an advisory titled "Immediate Actions to Push Toward Post-Quantum." It tells operators of national security systems to inventory and phase out most elliptic-curve options (everything except the larger P-384 and P-521), and to accelerate the move to post-quantum standards. A joint statement the same day says the discoveries "do not present an immediate and widespread threat." No algorithm is named; nothing is declared broken.</li>
+    <li><strong>December 2–3</strong> — Cryptographers read between the lines: the advisory's exclusion list implies 256-bit elliptic curves — the family that includes P-256 — are "likely broken or significantly weaker than we thought." A veteran security researcher writes that a reliable source told him P-256 "was broken," stressing that cryptographers use "broken" to mean <em>weaker than designed</em>, not <em>practically crackable</em>. The internet fills the word in incorrectly.</li>
+    <li><strong>December 3</strong> — Eight technology giants issue a joint statement backing accelerated migration. The headlines reach crypto. Bitcoin drops roughly 14% to around $50,000 — a two-year low — with more than $1 billion in leveraged longs liquidated in hours. The same day, <strong>nine Bitcoin Core developers issue a joint statement</strong>: post-quantum signatures are now their top priority, with draft proposals (a new signature scheme, Script integration, new output types) targeted for the end of January 2027. They state they know of no concrete attack.</li>
+    <li><strong>December 4</strong> — A cloud-infrastructure company pulls its own post-quantum migration deadline forward from 2029 to the end of 2027. Then the week's wildest rumor: an anonymous claim that a lab had proven "P=BQP" — that ordinary computers can do what quantum computers do. If true it would break all elliptic-curve cryptography, including bitcoin's. Senior researchers at the named lab deny it flatly: "We do not have this result." Community fact-checkers flag the post. Bitcoin tags $41,300 in the panic before bouncing.</li>
+    <li><strong>December 5</strong> — The hard deadlines arrive. Chrome announces it will stop trusting P-256 certificate-authority keys on <strong>March 15, 2027</strong>; Firefox follows with its own phase-out. OpenAI and Anthropic publish a joint statement confirming the core of the story: researchers using unreleased AI models found mathematical weaknesses in widely used cryptography, notified the government first, and are withholding the technical details while accelerating their own migration. Bitcoin stabilizes in the low-to-mid $40,000s. Fear &amp; Greed sits at "extreme fear."</li>
+  </ul>
+
+  <h3>What would a fix even look like? The options, honestly</h3>
+  <p>Bitcoin cannot change its signature scheme with a press release — every change is a consensus decision, and every holder votes by choosing what to run. Here are the main paths being discussed, with their real trade-offs.</p>
+
+  <table>
+    <tr><th>Option</th><th>Pros</th><th>Cons</th></tr>
+    <tr>
+      <td><strong>1. Wait and watch</strong> — do nothing until a concrete, published attack exists</td>
+      <td>No consensus risk; no wasted engineering on a threat that may never materialize; bitcoin's security story to date is spotless</td>
+      <td>If a real break arrives, migration under panic is chaotic and slow; users with exposed keys (old addresses, reused addresses) carry the risk in the meantime</td>
+    </tr>
+    <tr>
+      <td><strong>2. Opt-in post-quantum outputs</strong> — the draft BIPs expected by end of January: new output and address types with quantum-resistant signatures (e.g. ML-DSA or hash-based schemes)</td>
+      <td>Preserves every holder's choice; property rights untouched; users migrate at their own pace; wallet and exchange support can build up gradually</td>
+      <td>Voluntary migration is historically slow; quantum-resistant signatures are large (kilobytes vs ~64 bytes), costing block space and fees; years until meaningful adoption</td>
+    </tr>
+    <tr>
+      <td><strong>3. Hash-based signatures specifically</strong> — the most conservative post-quantum scheme, favored by many bitcoin researchers</td>
+      <td>Security rests only on hash functions bitcoin already trusts; decades of analysis; no new mathematical assumptions to believe in</td>
+      <td>Very large signatures (multiple kilobytes); unusable for some existing script patterns without redesign; more engineering effort</td>
+    </tr>
+    <tr>
+      <td><strong>4. Rate-limiting exposed-key coins ("Hourglass"-style proposals)</strong> — gradually restrict spending of coins whose public keys have been public since the early years, including long-dormant coins</td>
+      <td>Would protect millions of stranded coins — including the oldest holdings — from being swept by a future attacker; removes a large overhang from the market</td>
+      <td>The most controversial idea in the debate: it touches coins belonging to people who cannot consent; many see it as a step toward confiscation and a violation of bitcoin's core property-rights promise; strong resistance expected</td>
+    </tr>
+    <tr>
+      <td><strong>5. Hybrid schemes during transition</strong> — pair classical and post-quantum verification</td>
+      <td>Safe on both fronts during the move; a break of either layer alone does not break the system</td>
+      <td>Twice the data, twice the complexity; slower to standardize; mostly relevant for institutions rather than the base protocol</td>
+    </tr>
+  </table>
+
+  <h3>What this means for you, practically</h3>
+  <p>Nothing about this week requires action today. But the enduring hygiene advice became more relevant, not less:</p>
+  <ul>
+    <li><strong>Don't reuse addresses.</strong> Coins at fresh, unused addresses have no public key on-chain — the hardest target by far.</li>
+    <li><strong>Coins in SegWit or Taproot outputs</strong> that have never been spent are in the safest category.</li>
+    <li><strong>Old, never-moved coins</strong> (and anything at reused addresses) are the exposed category — worth planning ahead for, calmly.</li>
+    <li><strong>Watch January.</strong> The draft proposals expected from bitcoin's developers will be the first concrete, reviewable step of the migration — and public review is exactly how bitcoin is supposed to work.</li>
+  </ul>
+
+  <h3>The verdict</h3>
+  <p>The market priced in "bitcoin's math is broken." Reality delivered: a precautionary government advisory, AI-found weaknesses in <em>other</em> systems' curves, browsers moving real deadlines, and bitcoin developers moving faster than any point in history. No signature was forged. No coin was stolen. The story of the week is not that bitcoin broke — it is that the post-quantum migration, long discussed as a 2030s problem, just became a 2027 project. And bitcoin, as usual, is doing its homework in public.</p>
+</div>
+<hr class="divider">
+<div class="prose prose-rtl" dir="rtl" lang="ar">
+  <h2 class="arabic-h">هل كسر الذكاء الاصطناعي البيتكوين؟ خمسة أيام هزّت السوق — الجدول الزمني، الحقائق، وخياراتك</h2>
+  <p><strong>الجواب المختصر: لا. لم يُكسر شيء.</strong> لكن العناوين ظلّت خمسة أيام تقول غير ذلك: هبط البيتكوين من نحو 60,000 دولار إلى قاع قريب من 41,300 دولار، ومحَت موجة تصفيةٍ للأموال المرفوعة بالرافعة المالية أكبر موجات الأشهر الأخيرة. وخلف الضجيج قصة حقيقية: الذكاء الاصطناعي يسرّع أبحاث التشفير، والحكومات والمتصفحات تقدّم مواعيدها النهائية، ومطوّرو البيتكوين يستجيبون أسرع من أي وقت مضى. إليك الأسبوع كاملاً بترتيب زمني، ثم إيجابيات وسلبيات كل مسارٍ أمامنا بصدق.</p>
+
+  <h3>الحقيقة الأولى التي تهم</h3>
+  <p>يوقّع البيتكوين معاملاته بمنحنى يُسمّى <strong>secp256k1</strong>. أما المنحنى في صميم أزمة هذا الأسبوع فهو <strong>P-256</strong>، منحنى مختلف يُستخدم لتأمين حركة الإنترنت والشهادات والأنظمة الحكومية. ليس الأمر قابلين للتبادل: الضعف في أحدهما لا ينتقل تلقائياً إلى الآخر. ودالة التجزئة في البيتكوين (SHA-256) لم تكن أصلاً في النقاش. وحتى اللحظة، لا ورقة علمية، ولا إثبات عملي، ولا عملة مسروقة — لأي منحنى.</p>
+
+  <h3>الجدول الزمني</h3>
+  <ul class="timeline">
+    <li><strong>30 تشرين الثاني</strong> — ينشر أحد مختبرات الذكاء الاصطناعي أوراقاً بحثية، بينها نتيجة نظرية ضد تشفير «ما بعد الكمّ» القائم على الشبكات البلورية. غير عملية في الواقع، لكنها إشارة إلى ما يمكن للأبحاث المعزّزة بالذكاء الاصطناعي اكتشافه اليوم. وتُشارَك النتائج سراً مع الحكومة الأميركية.</li>
+    <li><strong>2 كانون الأول</strong> — تصدر وكالة الأمن القومي الأميركية، مع وكالة أمن البنية التحتية والمكتب الوطني للأمن السيبراني، توصية بعنوان «إجراءات فورية نحو التشفير بعد الكمّي»، تطالب مشغّلي الأنظمة الأمنية الوطنية بحصر ومعظم خيارات المنحنيات الإهليلجية خارج الاستخدام (كل ما عدا P-384 وP-521 الأكبر حجماً)، وتسريع الانتقال إلى معايير ما بعد الكمّ. ويصدر في اليوم نفسه بيان مشترك يقول إن الاكتشافات «لا تشكّل تهديداً فورياً وواسع النطاق». لا يُذكر أي خوارزمية، ولا يُعلن انكسار شيء.</li>
+    <li><strong>2–3 كانون الأول</strong> — يقرأ خبراء التشفير ما بين السطور: قائمة الاستثناءات تعني أن المنحنيات الإهليلجية ذات 256 بت — العائلة التي يضمّها P-256 — «مكسورة على الأرجح أو أضعف بكثير مما ظنّنا». ويكتب باحث أمني مخضرم أن مصدراً موثوقاً أخبره بأن P-256 «انكسر»، مشدّداً على أن خبراء التشفير يقصدون بكلمة «مكسور»: <em>أضعف مما صُمّم له</em>، وليس: قابل للكسر عملياً. فيملأ الإنترنت الكلمة بما لا تعنيه.</li>
+    <li><strong>3 كانون الأول</strong> — ثماني شركات تقنية عملاقة تصدر بياناً مشتركاً مؤيداً لتسريع الانتقال. وتصل العناوين إلى عالم العملات: يهبط البيتكوين نحو 14% إلى نحو 50,000 دولار — أدنى مستوى منذ عامين — مع تصفية أكثر من مليار دولار من المراكز الصاعدة خلال ساعات. وفي اليوم نفسه، <strong>تسعة من مطوّري البيتكوين الأساسيين يصدرون بياناً مشتركاً</strong>: التوقيعات المقاومة للكمّ أصبحت أولويتهم القصوى، مع مسوّدات مقترحات (مخطط توقيع جديد، تكامل مع السكربت، أنواع مخرجات جديدة) مستهدفة لنهاية كانون الثاني 2027. ويؤكدون أنهم لا يعرفون أي هجوم ملموس.</li>
+    <li><strong>4 كانون الأول</strong> — إحدى شركات البنية التحتية السحابية تقدّم موعد إتمام انتقالها الكامل من 2029 إلى نهاية 2027. ثم تأتي أغرب شائعة الأسبوع: ادّعاء مجهول المصدر بأن أحد المختبرات أثبتت «P=BQP» — أي أن الحواسيب العادية تستطيع فعل ما تفعله الحواسيب الكمّية. لو صحّ لكسر كل تشفير المنحنيات الإهليلجية، والبيتكوين معه. لكن كبار الباحثين في المختبر المذكور ينفون ذلك رفضاً قاطعاً: «ليس لدينا هذه النتيجة». ويهرب البيتكوين إلى 41,300 دولار في الذعر قبل أن يرتد.</li>
+    <li><strong>5 كانون الأول</strong> — تصل المواعيد النهائية الصلبة. يعلن كروم أنه سيتوقف عن الوثوق بمفاتيح جهات منح الشهادات المبنية على P-256 ابتداءً من <strong>15 آذار 2027</strong>، وتتبعه فايرفوكس بخطة تخلّ تدريجي خاصة بها. وتنشر OpenAI وAnthropic بياناً مشتركاً يؤكد جوهر القصة: باحثون استخدموا نماذج ذكاء اصطناعي غير معلنة فوجدوا نقاط ضعف رياضية في تشفير واسع الانتشار، وأبلغوا الحكومة أولاً، ويحتفظون بالتفاصيل التقنية بينما يسرّعون انتقالهم الخاص. ويثبت البيتكوين في نطاق الأربعينيات منخفضة، مع مؤشر الخوف والطمع عند «خوفٍ شديد».</li>
+  </ul>
+
+  <h3>كيف يمكن للحل أن يكون؟ الخيارات بصراحة</h3>
+  <p>لا يستطيع البيتكوين تغيير مخطط توقيعه ببيان صحفي — كل تغيير قرار إجماع، وكل حائزٍ يصوّت باختيار ما يشغّله. هذه هي المسارات الرئيسية المطروحة، بمزاياها وعيوبها الحقيقية.</p>
+
+  <table>
+    <tr><th>الخيار</th><th>الإيجابيات</th><th>السلبيات</th></tr>
+    <tr>
+      <td><strong>1. الانتظار والمراقبة</strong> — عدم فعل شيء إلى أن يظهر هجوم ملموس ومنشور</td>
+      <td>لا مخاطر إجماع؛ لا هندسة مهدورة لتهديد قد لا يتحقق أبداً؛ سجلّ أمن البيتكوين حتى اليوم خالٍ من العيوب</td>
+      <td>إن جاء كسرٌ حقيقي فالانتقال وسط الذعر فوضوي وبطيء؛ المستخدمون ذوو المفاتيح المكشوفة (العناوين القديمة والمعاد استخدامها) يتحمّلون المخاطرة في هذه الأثناء</td>
+    </tr>
+    <tr>
+      <td><strong>2. مخرجات اختيارية مقاومة للكمّ</strong> — المسوّدات المتوقعة بنهاية كانون الثاني: أنواع مخرجات وعناوين جديدة بتوقيعات مقاومة للكمّ (مثل ML-DSA أو المخططات القائمة على التجزئة)</td>
+      <td>تحافظ على اختيار كل حائز؛ حقوق الملكية لا تُمسّ؛ كلٌّ ينتقل بسرعته؛ تتاح للمنصات والمحافظ فرصة بناء الدعم تدريجياً</td>
+      <td>الانتقال الاختياري بطيء تاريخياً؛ التوقيعات المقاومة للكمّ كبيرة (كيلوبايتات مقابل ~64 بايت) فتكلف مساحة كتل ورسوماً؛ سنوات حتى تبنّي معتبر</td>
+    </tr>
+    <tr>
+      <td><strong>3. التوقيعات القائمة على التجزئة تحديداً</strong> — أكثر مخططات ما بعد الكمّ تحفظاً، ويفضّلها كثير من باحثي البيتكوين</td>
+      <td>أمنها يستند فقط إلى دوال التجزئة التي يثق بها البيتكوين أصلاً؛ عقود من التحليل؛ لا افتراضات رياضية جديدة يجب الإيمان بها</td>
+      <td>توقيعات كبيرة جداً (كيلوبايتات عدة)؛ لا تناسب بعض أنماط السكربت القائمة دون إعادة تصميم؛ جهد هندسي أكبر</td>
+    </tr>
+    <tr>
+      <td><strong>4. تقييد إنفاق العملات ذات المفاتيح المكشوفة</strong> (مقترحات على طراز «Hourglass») — تقيد تدريجياً إنفاق العملات التي ظلّ مفتاحها العلني ظاهراً منذ السنوات الأولى، بما فيها العملات الراقدة طويلاً</td>
+      <td>يحمي ملايين العملات المحتجزة — بما فيها أقدم الحيازات — من اجتياح محتمل من مهاجم مستقبلي؛ يزيل عبئاً كبيراً عن السوق</td>
+      <td>أكثر أفكار النقاش جدلاً: تمسّ عملات أناسٍ لا يستطيعون الموافقة؛ يراها كثيرون خطوة نحو المصادرة وانتهاكاً لوعد البيتكوين الجوهري بحقوق الملكية؛ مقاومة قوية متوقعة</td>
+    </tr>
+    <tr>
+      <td><strong>5. المخططات الهجينة أثناء الانتقال</strong> — الجمع بين التحقق الكلاسيكي ومقاوم الكمّ معاً</td>
+      <td>أمان من الجهتين خلال فترة الانتقال؛ كسر إحدى الطبقتين وحده لا يكسر النظام</td>
+      <td>ضعف البيانات وضعف التعقيد؛ توحيد المعايير أبطأ؛ يهمّ المؤسسات أكثر من بروتوكول الأساس</td>
+    </tr>
+  </table>
+
+  <h3>ماذا يعني هذا لك عملياً</h3>
+  <p>لا شيء في هذا الأسبوع يستوجب تحركاً اليوم. لكن نصائح النظافة الأمنية الدائمة أصبحت أكثر أهمية لا أقل:</p>
+  <ul>
+    <li><strong>لا تعِد استخدام العناوين.</strong> العملات في عناوين جديدة غير مستخدمة لا يظهر مفتاحها العلني على السلسلة — أصعب هدف على الإطلاق.</li>
+    <li><strong>العملات في مخرجات SegWit أو Taproot</strong> التي لم تُصرف قط هي في أكثر الفئات أماناً.</li>
+    <li><strong>العملات القديمة التي لم تتحرك أبداً</strong> (وكل ما في عناوين معاد استخدامها) هي الفئة المكشوفة — تستحق التخطيط المسبق لها، بهدوء.</li>
+    <li><strong>راقب كانون الثاني.</strong> المسوّدات المتوقعة من مطوّري البيتكوين ستكون أول خطوة ملموسة وقابلة للمراجعة في هذا الانتقال — والمراجعة العلنية هي بالضبط الطريقة التي يعمل بها البيتكوين.</li>
+  </ul>
+
+  <h3>الخلاصة</h3>
+  <p>سعّر السوق فكرة «رياضيات البيتكوين انكسرت». أما الواقع فأهدى: توصية حكومية تحفظية، نقاط ضعف اكتشفها الذكاء الاصطناعي في منحنيات <em>أنظمة أخرى</em>، متصفحات تحرّك مواعيد حقيقية، ومطوّرو بيتكوين يتحركون أسرع من أي لحظة في تاريخه. لم يُزوَّر أي توقيع، ولم تُسرق أي عملة. قصة الأسبوع ليست أن البيتكوين انكسر — بل أن الانتقال إلى ما بعد الكمّ، الذي طالما نوقش كمشكلات ثلاثينيات، أصبح مشروع 2027. والبيتكوين، كعادته، يؤدي واجبه في العلن.</p>
+</div>
+<div class="back-row"><a class="back" href="../">← Back to all posts</a></div>
+<footer><div class="foot-inner">
+  <div>Bitcoin du Liban — Beirut · education only, never financial advice · by Marco</div>
+  <div><a href="../digests.html">Monthly digests</a> · <a href="../about.html">About</a> ·
+  <a href="https://www.instagram.com/bitcoinduliban/">Instagram</a> ·
+  <a href="https://www.youtube.com/c/BitcoinduLiban">YouTube</a> ·
+  <a href="https://btcmarco.com/">Marco's site — btcmarco.com</a></div>
+</div></footer>
+<script src="../app.js"></script>
+</body>
+</html>
