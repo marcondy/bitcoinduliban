@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Week the Quantum Panic Got Concrete: Ledger, Taproot, and What To Do With Your Coins — Bitcoin du Liban</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a class="wordmark" href="../"><span class="coin"></span><span> Bitcoin du Liban</span></a>
+  <div class="nav-links">
+    <a href="../">Home</a>
+    <a href="../digests.html">Digests</a>
+    <a href="../#essays">Essays</a>
+    <a href="../#guides">Guides</a>
+    <a href="../#arabic">بالعربي</a>
+    <a href="../about.html">About</a>
+  </div>
+</div></nav>
+<div class="article-hero reveal in">
+  <div class="kicker">Feature · Security &amp; self-custody</div>
+  <h1>The Week the Quantum Panic Got Concrete: Ledger, Taproot, and What To Do With Your Coins</h1>
+  <div class="meta">By Marco · <span class="tag">Feature</span> · December 13, 2026 · 6 min read</div>
+</div>
+<div class="prose">
+  <p><strong>Last week the scare was theoretical. This week it acquired an exploit path and a price tag.</strong> No signature scheme has been broken and no rule has changed, but between December 10 and 12 bitcoin printed its lowest level since 2024, a major hardware wallet issued an urgent key-exposure warning, an investment bank cut targets across the public treasury companies, and a planned ETF quietly died in the filing cabinet. Here is the week, in order, and the ten minutes of work it justifies.</p>
+
+  <h3>What actually happened</h3>
+  <ul class="timeline">
+    <li><strong>December 10</strong> — Goldman Sachs ETF Trust files a Form AW asking the SEC to withdraw eight post-effective amendments tied to a planned bitcoin premium income fund, filed between April 14 and November 12. "The Trust has determined that it has no plans to proceed with the offering of this series at this time." No reason given.</li>
+    <li><strong>December 11, daytime</strong> — Warnings about AI-assisted cryptanalysis and quantum risk push bitcoin down. The tape is ugly and specific: near $47,300 as Wall Street closes, below $47,000 at 5:44 p.m. ET, a three-minute slide from $47,700 to $46,293 at 10 p.m., and a low of $46,160 at 2:25 a.m. Wall Street had its worst session since November.</li>
+    <li><strong>December 11, 4:40 a.m. ET</strong> — Ledger confirms a flaw in versions of its Bitcoin app older than <strong>2.6.0</strong> that can expose Taproot keys. Its instruction: if you use Taproot (<code>bc1p</code>) and have sent bitcoin from an address using an older app, "treat the whole account as potentially at risk and move your funds today." Recovery phrases are not affected. Galaxy estimates 1,211 BTC potentially exposed; by 6:43 a.m. Ledger reports roughly 1 BTC in transactions "consistent with potential exploitation" — a number it says may evolve.</li>
+    <li><strong>December 11, same day</strong> — Block says it is accelerating post-quantum work. Jack Dorsey: "one can never build a perfectly secure system. you have to race to be steps ahead of adversaries, always." TD Cowen cuts its 2027 bitcoin target to $104,000 and slashes targets on five public treasury companies — Strategy to $180 from $260, Strive to $25 from $56, SharpLink to $11 from $13, Nakamoto to $14 from $17, Smarter Web to 65p from 115p — keeping Buy ratings but warning recovery "depends on progress toward quantum-resistant security."</li>
+    <li><strong>December 12</strong> — Aaron van Wirdum's read on the fix: the code for a quantum-safe upgrade could be written and deployed in weeks. The hard part is consensus — miners, users and the wider economy agreeing to upgrade together. Meanwhile the design debate turns: the core proposal contains a "tripwire" that could switch off elliptic-curve spending, and Shinobi calls it coercive, arguing users should keep maximal optionality while there is still zero information on what a quantum attack actually costs.</li>
+  </ul>
+
+  <h3>The distinction that matters</h3>
+  <p>Two different risks are being reported as one. The quantum story is a <em>future</em> risk with no known attack: the market moved on headlines about research, not on stolen coins. The Ledger story is a <em>present</em> risk with a named cause, a version number, and at least one transaction already consistent with exploitation. Confusing them produces the worst of both — panic-selling over the first while ignoring the second.</p>
+  <p>It is worth saying plainly: last week's scare was about a curve bitcoin does not use. This week's flaw is in an app, on the wallet, in front of the key. Apps get patched. Curves do not need to be, yet.</p>
+
+  <h3>What this means for you, practically</h3>
+  <ul>
+    <li><strong>Move coins off Taproot (<code>bc1p</code>) if you used a Ledger app below 2.6.0.</strong> Move first, read second. It is the only item on this list with a clock attached.</li>
+    <li><strong>Move coins off very old addresses starting with <code>1</code>.</strong> Keys of spent-from addresses are already public. Put them behind a hash — addresses starting <code>3</code> or <code>bc1q</code>.</li>
+    <li><strong>Fresh addresses, always.</strong> A coin at a never-used address has no public key on-chain. It is the best position available and it costs nothing.</li>
+    <li><strong>Do not sell over this.</strong> Every story this week is about upgrading: an app version, an address type, a proposal under review. Nothing broke.</li>
+    <li><strong>Watch January.</strong> Draft proposals from developers are expected then — the first reviewable step, and public review is how this is supposed to work.</li>
+  </ul>
+
+  <h3>Why this matters more here than in most places</h3>
+  <p>Lebanon spent seven years being told its money was fine. A country with that history has a low tolerance for "trust us, it's handled," and it should not be talked out of that instinct toward passivity — but the instinct should aim at the right target. The right target this week was an app version and an address type, not the price chart.</p>
+  <p>There is also a local advantage worth naming. P2P and self-custody, the only routes that ever worked here when no card would buy bitcoin, mean the coins are already in the reader's hands, where a software advisory is actionable. Somebody holding through a custodial app can read the same warning and do nothing about it.</p>
+
+  <h3>The verdict</h3>
+  <p>Executed correctly, this week reads as bitcoin doing its homework in public: a wallet vendor disclosing a flaw the same morning it finds one, a company with real engineering saying it is accelerating, developers arguing over a tripwire, and an analyst tying his own targets to progress. The market's reaction was the sloppiest part of the story — and the only part that does not require a decision from you.</p>
+  <p>Ten minutes, an app update, a fresh address. That was the whole task.</p>
+</div>
+<hr class="divider">
+<div class="prose prose-rtl" dir="rtl" lang="ar">
+  <h2 class="arabic-h">الأسبوع الذي صار فيه ذعر الكمّ ملموساً: ليدجر، تابرُوت، وماذا تفعل بعملاتك</h2>
+  <p><strong>الأسبوع الماضي كان الذعر نظرياً. هذا الأسبوع اكتسب مسار استغلال وسعراً.</strong> لم يُكسَر أي مخطط توقيع ولم تتغيّر أي قاعدة، لكن بين 10 و12 كانون الأول سجّل البيتكوين أدنى مستوى منذ 2024، وأصدرت محفظة صلبة كبرى تحذيراً عاجلاً بانكشاف المفاتيح، وخفض بنك استثماري أهدافه عبر شركات الخزينة المدرجة، ومات صندوق مؤشر آلياً في الأدراج. إليك الأسبوع بالترتيب، والعشر دقائق التي يستحقها.</p>
+
+  <h3>ما حدث فعلاً</h3>
+  <ul class="timeline">
+    <li><strong>10 كانون الأول</strong> — يطلب وقف غولدمان ساكس للصناديق من هيئة الأوراق المالية سحب ثمانية تعديلات لاحقة على صندوق دخل بيتكوين كان مخططاً له، قُدّمت بين 14 نيسان و12 تشرين الثاني. «ارتأبت الوديعة أن لا خطط لديها للمضي في طرح هذه السلسلة الآن». ولم يُذكر سبب.</li>
+    <li><strong>11 كانون الأول، نهاراً</strong> — تحذيرات من تحليل التشفير بالذكاء الاصطناعي ومن المخاطر الكمّية تدفع البيتكوين هبوطاً. الشريط قبيح ومحدَّد: نحو 47,300 دولار مع إغلاق وول ستريت، ودون 47,000 عند 5:44 مساءً بتوقيت الساحل الشرقي، ثم هبوط ثلاث دقائق من 47,700 إلى 46,293 عند العاشرة مساءً، وقاع 46,160 عند 2:25 فجراً. وكان أسوأ جلسة لوول ستريت منذ تشرين الثاني.</li>
+    <li><strong>11 كانون الأول، 4:40 فجراً</strong> — تؤكد ليدجر عيباً في نسخ تطبيق بيتكوين لديها الأقدم من <strong>2.6.0</strong> يمكن أن يكشف مفاتيح تابرُوت. والإرشاد: إن كنت تستخدم تابرُوت (<code>bc1p</code>) وأرسلت بيتكوين من عنوان باستخدام تطبيق أقدم، «تعامل مع الحساب بأكمله كمعرّض للخطر وحرّك أموالك اليوم». عبارات الاستعادة غير متأثرة. وتقدّر غالاكسي 1,211 بيتكوين معرّضة محتملاً؛ وبحلول 6:43 صباحاً تعلن ليدجر وجود نحو 1 بيتكوين في معاملات «تتوافق مع استغلال محتمل» — رقم تقول إنه قد يتغيّر.</li>
+    <li><strong>11 كانون الأول، اليوم نفسه</strong> — تعلن بلوك تسريع عملها المقاوم للكمّ. يقول جاك دورسي: «لا يمكن بناء نظام آمن تماماً. عليك أن تسبق الخصوم دائماً بخطوات». ويخفض TD Cowen هدفه للبيتكوين في 2027 إلى 104,000 دولار ويقلّص أهداف خمس شركات خزينة مدرجة — ستراتيجي إلى 180 من 260، سترايف إلى 25 من 56، شارب لينك إلى 11 من 13، ناكاموتو إلى 14 من 17، سمارتر ويب إلى 65 بنساً من 115 — مع إبقاء توصية الشراء، لكن مع تحذير بأن التعافي «يتوقف على تقدّم نحو أمن مقاوم للكمّ».</li>
+    <li><strong>12 كانون الأول</strong> — قراءة آرون فان فيردوم: شيفرة الترقية المقاومة للكمّ يمكن كتابتها ونشرها في أسابيع. الصعب هو الإجماع — اتفاق المعدّنين والمستخدمين والاقتصاد كله على الترقية معاً. وفي الأثناء يستدير الجدل التصميمي: يحتوي المقترح الأساسي على «Tripwire» قد يوقف الإنفاق على المنحنيات الإهليلجية، ويسميه شينوبي قسرياً، ويرى أن المستخدمين يجب أن يحتفظوا بأقصى حرية اختيار ما دامت المعلومات عن كلفة هجوم كمّي حقيقي صفراً.</li>
+  </ul>
+
+  <h3>التمييز الذي يهم</h3>
+  <p>ثمّة خطران يُنقلان كأنهما شيء واحد. قصة الكمّ خطر <em>مستقبلي</em> بلا هجوم معروف: تحرّك السوق على عناوين أبحاث لا على عملات مسروقة. وقصة ليدجر خطر <em>حاضر</em> بعلّة مسمّاة ورقم إصدار، وبمعاملة واحدة على الأقل تتوافق مع استغلال. خلط الاثنين يُنتج أسوأ ما فيهما: بيع ذعري بسبب الأول، وتجاهل للثاني.</p>
+  <p>يُقال بصراحة: ذعر الأسبوع الماضي كان عن منحنى لا يستخدمه البيتكوين. وعيب هذا الأسبوع في تطبيق، على المحفظة، أمام المفتاح. التطبيقات تُرقَّع. والمنحنيات لا تحتاج ذلك — بعد.</p>
+
+  <h3>ماذا يعني هذا لك عملياً</h3>
+  <ul>
+    <li><strong>حرّك عملاتك خارج تابرُوت (<code>bc1p</code>) إن استخدمت تطبيق ليدجر أقدم من 2.6.0.</strong> حرّك أولاً واقرأ بعدها. هذا البند الوحيد في القائمة الذي عليه ساعة.</li>
+    <li><strong>حرّك عملاتك خارج العناوين القديمة جداً التي تبدأ بـ<code>1</code>.</strong> مفاتيح العناوين التي صُرف منها معروفة أصلاً. ضعها خلف تجزئة — عناوين تبدأ بـ<code>3</code> أو <code>bc1q</code>.</li>
+    <li><strong>عناوين جديدة دائماً.</strong> العملة في عنوان لم يُستخدم قط لا مفتاح علني لها على السلسلة. أفضل وضع متاح، وبلا كلفة.</li>
+    <li><strong>لا تبع بسبب هذا.</strong> كل قصة هذا الأسبوع عن ترقية: نسخة تطبيق، نوع عنوان، مقترح قيد المراجعة. لم ينكسر شيء.</li>
+    <li><strong>راقب كانون الثاني.</strong> المسوّدات المنتظرة من المطوّرين حينها — أول خطوة قابلة للمراجعة، والمراجعة العلنية هي طريقة العمل المفترضة.</li>
+  </ul>
+
+  <h3>لماذا يهمّ هذا هنا أكثر من معظم الأماكن</h3>
+  <p>قضت لبنان سبع سنوات تُبلَّغ فيها أن أموالها بخير. بلد بهذه الذاكرة لديه تحمّل ضعيف لـ«ثق بنا، الأمر مُدار»، ولا يجب إقناعه بالاستكانة — لكن يجب أن يصوّب الحدس نحو الهدف الصحيح. الهدف الصحيح هذا الأسبوع نسخة تطبيق ونوع عنوان، لا مخطط السعر.</p>
+  <p>وثمة ميزة محلية تستحق التسمية: المقايضة والحفظ الذاتي، وهما الطريقان الوحيدان اللذان عملا هنا حين لم يكن أي بطاقة تشتري بيتكوين، يعنيان أن العملات في يد القارئ أصلاً، حيث التحذير البرمجي قابل للتنفيذ. أما الحائز عبر تطبيق وصاية فيقرأ التحذير نفسه ولا يفعل شيئاً.</p>
+
+  <h3>الخلاصة</h3>
+  <p>لو قُرئ هذا الأسبوع على حقيقته لظهر كالبيتكوين يؤدي واجبه في العلن: بائع محفظة يكشف عيباً في صباح اكتشافه، وشركة ذات هندسة حقيقية تقول إنها تسرّع العمل، ومطوّرون يتجادلون حول «Tripwire»، ومحلّل يربط أهدافه بالتقدّم نفسه. أما ردّ فعل السوق فكان أكثر أجزاء القصة تراخياً — وهو الجزء الوحيد الذي لا يستوجب منك قراراً.</p>
+  <p>عشر دقائق، وتحديث تطبيق، وعنوان جديد. كانت المهمة كلها.</p>
+</div>
+<div class="back-row"><a class="back" href="../">← Back to all posts</a></div>
+<footer><div class="foot-inner">
+  <div>Bitcoin du Liban — Beirut · education only, never financial advice · by Marco</div>
+  <div><a href="../digests.html">Monthly digests</a> · <a href="../about.html">About</a> ·
+  <a href="https://www.instagram.com/bitcoinduliban/">Instagram</a> ·
+  <a href="https://www.youtube.com/c/BitcoinduLiban">YouTube</a> ·
+  <a href="https://btcmarco.com/">Marco's site — btcmarco.com</a></div>
+</div></footer>
+<script src="../app.js"></script>
+</body>
+</html>
