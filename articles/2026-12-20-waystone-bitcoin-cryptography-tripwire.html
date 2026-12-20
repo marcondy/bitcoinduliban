@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Waystone Drops the Tripwire: Bitcoin’s Cryptography Upgrade Takes Shape — Bitcoin du Liban</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a class="wordmark" href="../"><span class="coin"></span><span> Bitcoin du Liban</span></a>
+  <div class="nav-links">
+    <a href="../">Home</a>
+    <a href="../digests.html">Digests</a>
+    <a href="../#essays">Essays</a>
+    <a href="../#guides">Guides</a>
+    <a href="../#arabic">بالعربي</a>
+    <a href="../about.html">About</a>
+  </div>
+</div></nav>
+<div class="article-hero reveal in">
+  <div class="kicker">Feature · Protocol &amp; self-custody</div>
+  <h1>Waystone Drops the Tripwire: Bitcoin’s Cryptography Upgrade Takes Shape</h1>
+  <div class="meta">By Marco · <span class="tag">Feature</span> · December 20, 2026 · 6 min read · <span dir="rtl" style="font-size:15px">وايستون يسقط «الشرط التعطيلي»: ترقية تشفير البيتكوين تتبلور</span></div>
+</div>
+<div class="prose">
+  <p><strong>Bitcoin’s quantum debate finally produced a design change, not another prediction.</strong> On December 17, Pieter Wuille published Waystone, a revised cryptography proposal that removes the contested Tripwire. It is a concrete step toward stronger keys and new addresses — not an activated upgrade, not a broken signature, and not a reason to sell everything today.</p>
+
+  <h3>The week, in order</h3>
+  <ul class="timeline">
+    <li><strong>December 14</strong> — BitGo CEO Mike Belshe challenges SHRINCS, the hash-based signature scheme under review. Its compact, stateful signatures start at 548 bytes, but wallets must track every one-time signing key. A stale backup, database rollback or hardware-security-module failover can lose that state; reuse can compromise security. The stateless alternative avoids the counter but produces signatures of roughly 5,777 bytes, against 64 bytes for today’s Schnorr signatures.</li>
+    <li><strong>December 15</strong> — A Nakamoto and UTXO Management report puts the exposure in perspective: 7,164,754 BTC, or 35.6% of unspent bitcoin, sits behind public keys already visible on-chain. That creates a target for a future attack; it does not mean those coins have been hacked. The report says plainly: “Bitcoin is not broken today.” Separately, Ledger traces its Taproot problem to a biased random-number function — a wallet bug, not a quantum break.</li>
+    <li><strong>December 16</strong> — CryptoQuant estimates that bitcoin with exposed public keys fell by 919,000 BTC after Binance and Upbit moved more than 700,000 BTC to addresses whose public keys remained hidden. Migration is already happening at the address level, before any consensus change.</li>
+    <li><strong>December 17</strong> — Wuille posts Waystone. It would add a Pay-to-Merkle-Root output type, using P-521, SHRINCS or a hybrid, with an option to add today’s secp256k1. The revised design drops the Tripwire and its required SHRINCS backup branches. Future <code>bc1z</code> addresses would signal reduced reliance on secp256k1; standalone secp256k1 would not be an option inside the new output.</li>
+    <li><strong>December 18</strong> — VanEck reads the movement of 1.01 million BTC older than one year as migration into newer address types, not automatic whale buying. Matthew Sigel’s verdict on one accumulation chart is blunt: “Not accumulation.”</li>
+  </ul>
+
+  <h3>What Waystone changes — and what it does not</h3>
+  <p>The earlier design expected P-521 spending paths to be disabled if that curve weakened, so wallets needed a SHRINCS fallback. Waystone removes that expectation from the core proposal. A backup remains possible, and an opt-in Tripwire can return in separate work. The trade is explicit: easier adoption now, a potentially harder migration later.</p>
+  <p>P-521 offers a larger security margin but is not quantum-safe. SHRINCS rests on SHA256 and is designed for post-quantum security. Neither changes Bitcoin until review, implementation and activation happen. Waystone also leaves a live argument over excluding standalone secp256k1. This is a proposal finding its shape, not finished consensus.</p>
+
+  <h3>What to do now</h3>
+  <ul>
+    <li><strong>Handle the present bug first.</strong> If you spent from a Ledger Taproot account using a Bitcoin app older than 2.6.0, follow Ledger’s update instructions and move funds from keys that signed before. This is separate from quantum risk.</li>
+    <li><strong>Use fresh addresses and avoid reuse.</strong> A new address hides its public key until spending; it does not make the key quantum-proof. Move older, exposed coins calmly through your own wallet, verify the receive address, and consider a small test first.</li>
+    <li><strong>Wait for real wallet support.</strong> Do not improvise a <code>bc1z</code> address or install unfamiliar software. Waystone has no activation date.</li>
+    <li><strong>Do not confuse movement with buying.</strong> A larger address balance can be the same holder consolidating coins. Check the entity before believing the chart.</li>
+  </ul>
+
+  <h3>The Lebanon paragraph</h3>
+  <p>Lebanon’s self-custody habit is an advantage here. You do not need a bank’s permission to rotate keys or verify an address. But independence also means there is no help desk to reverse a rushed transaction. Move because your keys are exposed or your wallet issued an advisory — not because an influencer used the word “quantum.”</p>
+
+  <h3>The verdict</h3>
+  <p>The useful signal this week was governance, not panic. Developers heard objections, removed the most coercive mechanism and published something narrower to review. Holders, meanwhile, used an existing tool — fresh addresses — without waiting for a fork. Waystone is only one marker on the road, as its name intends. The next step is public review, not another round of obituaries.</p>
+  <p><em>Sources: <a href="https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789">Delving Bitcoin, Waystone proposal</a>; <a href="https://www.coindesk.com/tech/2026/12/14/bitcoin-s-shrincs-quantum-plan-could-actually-shrink-wallet-security-one-crypto-ceo-warns">CoinDesk on SHRINCS</a> (<a href="https://cryptonews.net/news/bitcoin/33895919/">body mirror</a>); <a href="https://bitcoinmagazine.com/news/nakamoto-and-utxo-report-explains-bitcoins">Nakamoto/UTXO report coverage</a>; <a href="https://cryptobriefing.com/bitcoin-supply-exposed-to-quantum-risk-drops-by-919000-btc-cryptoquant/">CryptoQuant coverage</a>; <a href="https://bitcoinmagazine.com/news/vaneck-says-bitcoin-whale-buying">VanEck ChainCheck coverage</a>; <a href="https://bitcoinmagazine.com/news/ledger-traces-bitcoin-taproot-flaw">Ledger report coverage</a>.</em></p>
+</div>
+<hr class="divider">
+<div class="prose prose-rtl" dir="rtl" lang="ar">
+  <h2 class="arabic-h">وايستون يسقط «الشرط التعطيلي»: ترقية تشفير البيتكوين تتبلور</h2>
+  <p><strong>أنتج جدل البيتكوين حول الكمّ أخيراً تغييراً في التصميم، لا توقعاً جديداً.</strong> في 17 كانون الأول، نشر بيتر وويل مقترح وايستون، وهو نسخة منقّحة لترقية التشفير تُسقط آلية Tripwire الخلافية. إنها خطوة ملموسة نحو مفاتيح أقوى وعناوين جديدة — لا ترقية مفعّلة بعد، ولا توقيعاً انكسر، ولا سبباً لبيع كل شيء اليوم.</p>
+
+  <h3>الأسبوع بالترتيب</h3>
+  <ul class="timeline">
+    <li><strong>14 كانون الأول</strong> — يعترض مايك بيلش، الرئيس التنفيذي لـBitGo، على SHRINCS، مخطط التوقيعات القائم على التجزئة والخاضع للمراجعة. تبدأ توقيعاته المدمجة «المعتمدة على الحالة» من 548 بايت، لكن على المحفظة تتبّع كل مفتاح توقيع يُستخدم مرة واحدة. وقد تمحو نسخة احتياطية قديمة أو استعادة قاعدة بيانات أو الانتقال بين وحدات أمن العتاد هذه الحالة؛ وإعادة الاستخدام قد تهدّد الأمان. أما البديل «بلا حالة» فيستغني عن العدّاد، لكنه ينتج توقيعات بنحو 5,777 بايت، مقابل 64 بايت لتوقيعات شنور الحالية.</li>
+    <li><strong>15 كانون الأول</strong> — يضع تقرير من ناكاموتو وUTXO Management حجم الانكشاف في سياقه: 7,164,754 بيتكوين، أي 35.6% من البيتكوين غير المنفق، تقع خلف مفاتيح علنية ظاهرة أصلاً على السلسلة. هذا يصنع هدفاً لهجوم مستقبلي، ولا يعني أن العملات اختُرقت. ويقول التقرير بوضوح: «البيتكوين ليس مكسوراً اليوم». وعلى حدة، تعزو ليدجر مشكلة تابرُوت إلى دالة أرقام عشوائية منحازة — أي علّة محفظة، لا كسراً كمّياً.</li>
+    <li><strong>16 كانون الأول</strong> — تقدّر CryptoQuant أن البيتكوين ذا المفاتيح العلنية المكشوفة انخفض بمقدار 919,000 BTC بعد أن نقلت بينانس وأبـِت أكثر من 700,000 BTC إلى عناوين بقيت مفاتيحها العلنية مخفية. الانتقال يجري أصلاً على مستوى العناوين، قبل أي تغيير في الإجماع.</li>
+    <li><strong>17 كانون الأول</strong> — ينشر وويل مقترح وايستون. سيضيف نوع مخرجات Pay-to-Merkle-Root، يستخدم P-521 أو SHRINCS أو مزيجاً منهما، مع خيار إضافة secp256k1 الحالي. ويسقط التصميم المنقّح آلية Tripwire وفروع SHRINCS الاحتياطية الإلزامية. وستدل عناوين <code>bc1z</code> المستقبلية على اعتماد أقل على secp256k1؛ ولن يكون استخدام secp256k1 منفرداً خياراً داخل المخرج الجديد.</li>
+    <li><strong>18 كانون الأول</strong> — تقرأ VanEck حركة 1.01 مليون BTC مضى على حيازتها أكثر من سنة كانتقال إلى أنواع عناوين أحدث، لا كشراء حيتان تلقائياً. وحكم ماثيو سيغل على أحد مخططات التراكم مختصر: «ليس تراكماً».</li>
+  </ul>
+
+  <h3>ما الذي يغيّره وايستون — وما الذي لا يغيّره</h3>
+  <p>كان التصميم السابق يتوقع تعطيل مسارات الإنفاق عبر P-521 إذا ضعف المنحنى، ولذلك اشترط على المحافظ مساراً احتياطياً عبر SHRINCS. يزيل وايستون هذا التوقع من المقترح الأساسي. يبقى الاحتياط ممكناً، ويمكن أن يعود Tripwire اختيارياً في عمل منفصل. والمقايضة معلنة: تبنٍّ أسهل الآن، مقابل انتقال مستقبلي قد يكون أصعب.</p>
+  <p>يوفّر P-521 هامش أمان أكبر لكنه ليس مقاوماً للكمّ. أما SHRINCS فيستند إلى SHA256 ومصمم لأمن ما بعد الكمّ. ولا يغيّر أي منهما البيتكوين قبل المراجعة والتنفيذ والتفعيل. ويُبقي وايستون أيضاً جدلاً حياً حول استبعاد secp256k1 منفرداً. هذا مقترح يتبلور، لا إجماع مكتمل.</p>
+
+  <h3>ماذا تفعل الآن</h3>
+  <ul>
+    <li><strong>عالج العلّة الحاضرة أولاً.</strong> إذا أنفقت من حساب تابرُوت على ليدجر باستخدام تطبيق بيتكوين أقدم من 2.6.0، فاتبع تعليمات تحديث ليدجر وانقل الأموال من المفاتيح التي وقّعت سابقاً. هذه مسألة منفصلة عن خطر الكمّ.</li>
+    <li><strong>استخدم عناوين جديدة وتجنّب إعادة الاستخدام.</strong> يخفي العنوان الجديد مفتاحه العلني حتى الإنفاق، لكنه لا يجعل المفتاح مقاوماً للكمّ. انقل العملات القديمة المكشوفة بهدوء عبر محفظتك، وتحقق من عنوان الاستلام، وفكّر في اختبار صغير أولاً.</li>
+    <li><strong>انتظر دعماً حقيقياً من المحافظ.</strong> لا تخترع عنوان <code>bc1z</code> بنفسك ولا تثبّت برنامجاً مجهولاً. لا موعد لتفعيل وايستون.</li>
+    <li><strong>لا تخلط الحركة بالشراء.</strong> قد يكون رصيد العنوان الأكبر مجرد تجميع الحائز نفسه لعملاته. تحقق من الكيان قبل تصديق المخطط.</li>
+  </ul>
+
+  <h3>فقرة لبنان</h3>
+  <p>عادة الحفظ الذاتي في لبنان ميزة هنا. لا تحتاج إذن مصرف لتبديل المفاتيح أو التحقق من عنوان. لكن الاستقلال يعني أيضاً ألا مكتب مساعدة يعيد معاملة متعجلة. تحرّك لأن مفاتيحك مكشوفة أو لأن محفظتك أصدرت تحذيراً — لا لأن مؤثراً استخدم كلمة «كمّ».</p>
+
+  <h3>الخلاصة</h3>
+  <p>الإشارة المفيدة هذا الأسبوع كانت الحوكمة، لا الذعر. سمع المطوّرون الاعتراضات، وأزالوا الآلية الأكثر إلزاماً، ونشروا تصميماً أضيق للمراجعة. وفي الأثناء، استخدم الحائزون أداة موجودة أصلاً — العناوين الجديدة — دون انتظار انقسام لين. وايستون مجرد علامة على الطريق، كما يوحي اسمه. والخطوة التالية هي المراجعة العلنية، لا جولة أخرى من النعي.</p>
+  <p><em>المصادر: <a href="https://delvingbitcoin.org/t/waystone-bitcoin-cryptography-upgrade-proposal/3789">مقترح وايستون على Delving Bitcoin</a>؛ <a href="https://www.coindesk.com/tech/2026/12/14/bitcoin-s-shrincs-quantum-plan-could-actually-shrink-wallet-security-one-crypto-ceo-warns">CoinDesk عن SHRINCS</a> (<a href="https://cryptonews.net/news/bitcoin/33895919/">نسخة النص</a>)؛ <a href="https://bitcoinmagazine.com/news/nakamoto-and-utxo-report-explains-bitcoins">تغطية تقرير ناكاموتو/UTXO</a>؛ <a href="https://cryptobriefing.com/bitcoin-supply-exposed-to-quantum-risk-drops-by-919000-btc-cryptoquant/">تغطية CryptoQuant</a>؛ <a href="https://bitcoinmagazine.com/news/vaneck-says-bitcoin-whale-buying">تغطية VanEck ChainCheck</a>؛ <a href="https://bitcoinmagazine.com/news/ledger-traces-bitcoin-taproot-flaw">تغطية تقرير ليدجر</a>.</em></p>
+</div>
+<div class="back-row"><a class="back" href="../">← Back to all posts</a></div>
+<footer><div class="foot-inner">
+  <div>Bitcoin du Liban — Beirut · education only, never financial advice · by Marco</div>
+  <div><a href="../digests.html">Monthly digests</a> · <a href="../about.html">About</a> ·
+  <a href="https://www.instagram.com/bitcoinduliban/">Instagram</a> ·
+  <a href="https://www.youtube.com/c/BitcoinduLiban">YouTube</a> ·
+  <a href="https://btcmarco.com/">Marco's site — btcmarco.com</a></div>
+</div></footer>
+<script src="../app.js"></script>
+</body>
+</html>
