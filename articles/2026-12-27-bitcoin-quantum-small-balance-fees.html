@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bitcoin’s Quantum Migration Meets Its Small-Balance Problem — Bitcoin du Liban</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<nav class="nav"><div class="nav-inner">
+  <a class="wordmark" href="../"><span class="coin"></span><span> Bitcoin du Liban</span></a>
+  <div class="nav-links">
+    <a href="../">Home</a>
+    <a href="../digests.html">Digests</a>
+    <a href="../#essays">Essays</a>
+    <a href="../#guides">Guides</a>
+    <a href="../#arabic">بالعربي</a>
+    <a href="../about.html">About</a>
+  </div>
+</div></nav>
+<div class="article-hero reveal in">
+  <div class="kicker">Feature · Protocol &amp; self-custody</div>
+  <h1>Bitcoin’s Quantum Migration Meets Its Small-Balance Problem</h1>
+  <div class="meta">By Marco · <span class="tag">Feature</span> · December 27, 2026 · 6 min read · <span dir="rtl" style="font-size:15px">انتقال البيتكوين نحو مقاومة الكمّ يصطدم بمشكلة الأرصدة الصغيرة</span></div>
+</div>
+<div class="prose">
+  <p><strong>This week Bitcoin’s quantum debate became a custody checklist and a fee calculation.</strong> Custodians moved coins behind unexposed public keys, researchers tested a proposed backup signature, and a developer priced what spending with it could mean for small outputs. No signature has broken and no upgrade has activated.</p>
+
+  <h3>The week, in order</h3>
+  <ul class="timeline">
+    <li><strong>December 21</strong> — BitGo says more than 87% of the bitcoin it custodies sits at addresses whose public keys remain unexposed. It targets 100% in the first quarter of 2027 through guided and then automated migration, while stressing that its goals are not guarantees. Coinbase’s security chief separately says 92% of its stored bitcoin has completed the process, with the remainder targeted by January 19.</li>
+    <li><strong>December 22</strong> — Anthropic publishes 222 rough cryptography notes credited to Claude. One 17-chapter review examines the December 7 Bitcoin design: compact P-521 signatures for everyday spending and a SHRINCS post-quantum backup. It warns that payment-channel exits signed only for the everyday path could freeze a counterparty’s funds if that path were disabled. It also calculates 4,728 Taproot payments per block in its model, against 321 using stateless SHRINCS backups.</li>
+    <li><strong>December 23</strong> — Faycal posts a UTXO affordability analysis on Delving Bitcoin. A later spend from a Waystone SHRINCS-only leaf, using the full 5,777-byte stateless signature, is modeled at 1,562 vB and 3,031 sats at 1.94 sat/vB. To keep that fee below 1%, the single output must contain at least 303,100 sats. Only 11.37–23.92% of outputs pass under the study’s assumptions.</li>
+    <li><strong>December 24</strong> — CoinDesk translates the same model into a practical illustration: at $46,000 per bitcoin, 3,031 sats is about $1.40, or 7% of a $20 output. That is not a forecast or an imposed minimum. It assumes one input, no change, no grouping or fee sponsorship, and a reference fee rate chosen from 60 days of data.</li>
+  </ul>
+
+  <h3>Two migrations, not one</h3>
+  <p>The custody announcements concern <em>key exposure</em>. Many addresses hide a public key behind a hash until the coins are spent. Moving to a fresh address can restore that concealment, but it does not make the underlying signature quantum-proof. Spending reveals the key again.</p>
+  <p>The proposed signatures are the second migration. Waystone remains a proposal, and SHRINCS backups are optional in its revised design. Claude’s review examined the earlier December 7 design, but its warnings about channels, hardware wallets and block space still matter wherever those backups are used. Nothing reviewed this week is live consensus policy.</p>
+
+  <h3>What to do now</h3>
+  <ul>
+    <li><strong>Use fresh addresses and avoid reuse.</strong> This reduces public-key exposure under today’s rules; it is useful housekeeping, not an emergency upgrade.</li>
+    <li><strong>Learn what your wallet actually holds.</strong> A balance may consist of many UTXOs. Future costs are calculated per spending transaction, so do not assume the 7% illustration applies to your whole balance.</li>
+    <li><strong>Do not consolidate blindly.</strong> Combining outputs now may reduce future inputs, but it costs a fee and links their history. Verify addresses and try a small transaction first.</li>
+    <li><strong>Wait for reviewed wallet support.</strong> Do not invent a <code>bc1z</code> address or buy a product merely because it says “quantum-safe.” Ask whether it hides keys, changes signatures, or simply uses a marketing label.</li>
+  </ul>
+
+  <h3>The Lebanon paragraph</h3>
+  <p>Small balances are not a footnote in Lebanon. A 3,031-sat fee can matter when savings arrive in pieces through P2P trades or family payments. Self-custody lets you move without a bank’s permission, but there is no help desk to reverse a rushed consolidation. The fee study concerns a <em>later</em> spend from the proposed address; the initial transfer into it still uses today’s spending conditions. Do not pay a real fee now because a headline made a future estimate sound immediate.</p>
+
+  <h3>The verdict</h3>
+  <p>The signal this week was engineering, not an obituary. Custodians used an existing precaution, researchers attacked the design before activation, and the cost analysis made small holders visible in a debate often dominated by treasury-scale numbers. Bitcoin’s quantum question is no longer just “which curve?” It is also “who can afford the signature?”</p>
+  <p><em>Sources: <a href="https://bitcoinmagazine.com/news/bitgo-btgo-publishes-post-quantum-roadmap">Bitcoin Magazine on BitGo’s roadmap</a>; <a href="https://bitcoinmagazine.com/news/anthropics-claude-publishes-notes">Bitcoin Magazine on Claude’s review</a>; <a href="https://delvingbitcoin.org/t/how-much-of-the-utxo-set-could-pay-for-its-own-shrincs-spend/3977">Faycal’s UTXO affordability analysis</a>; <a href="https://www.coindesk.com/tech/2026/12/24/a-proposed-bitcoin-quantum-fix-could-take-more-than-1-of-small-balances-in-fees">CoinDesk on the small-balance fee estimate</a>.</em></p>
+</div>
+<hr class="divider">
+<div class="prose prose-rtl" dir="rtl" lang="ar">
+  <h2 class="arabic-h">انتقال البيتكوين نحو مقاومة الكمّ يصطدم بمشكلة الأرصدة الصغيرة</h2>
+  <p><strong>تحوّل جدل البيتكوين حول الكمّ هذا الأسبوع إلى قائمة عمل للحفظ وحساب للرسوم.</strong> نقلت شركات الوصاية عملات إلى عناوين لم تكشف مفاتيحها العلنية، واختبر باحثون توقيعاً احتياطياً مقترحاً، وسعّر مطوّر ما قد يعنيه الإنفاق به للمخرجات الصغيرة. لم ينكسر أي توقيع ولم تُفعّل أي ترقية.</p>
+
+  <h3>الأسبوع بالترتيب</h3>
+  <ul class="timeline">
+    <li><strong>21 كانون الأول</strong> — تقول BitGo إن أكثر من 87% من البيتكوين الذي تحفظه موجود في عناوين لم تُكشف مفاتيحها العلنية. وتستهدف 100% في الربع الأول من 2027 عبر انتقال موجّه ثم آلي، مع تأكيد أن الأهداف ليست ضمانات. ويقول رئيس الأمن في Coinbase بصورة منفصلة إن 92% من البيتكوين المخزن لديها أكمل العملية، ويستهدف الباقي بحلول 19 كانون الثاني.</li>
+    <li><strong>22 كانون الأول</strong> — تنشر Anthropic عدد 222 ملاحظة أولية في التشفير منسوبة إلى Claude. تفحص مراجعة من 17 فصلاً تصميم البيتكوين المؤرخ 7 كانون الأول: توقيعات P-521 المدمجة للإنفاق اليومي واحتياط SHRINCS المقاوم للكمّ. وتحذر من أن مخارج قنوات الدفع الموقّعة للمسار اليومي فقط قد تجمّد أموال الطرف الآخر إذا عُطّل ذلك المسار. وتحسب 4,728 مدفوعات Taproot في الكتلة ضمن نموذجها، مقابل 321 باستخدام احتياطيات SHRINCS عديمة الحالة.</li>
+    <li><strong>23 كانون الأول</strong> — ينشر Faycal تحليلاً لكلفة مخرجات UTXO على Delving Bitcoin. يُقدّر إنفاق لاحق من ورقة Waystone SHRINCS فقط، باستخدام التوقيع عديم الحالة الكامل البالغ 5,777 بايت، عند 1,562 vB و3,031 ساتوشي بمعدل 1.94 ساتوشي/vB. ولإبقاء الرسم دون 1%، يجب أن يحتوي المخرج الواحد على 303,100 ساتوشي على الأقل. ولا يجتاز الاختبار سوى 11.37–23.92% من المخرجات وفق افتراضات الدراسة.</li>
+    <li><strong>24 كانون الأول</strong> — تترجم CoinDesk النموذج نفسه إلى مثال عملي: عند سعر 46,000 دولار للبيتكوين، تعادل 3,031 ساتوشي نحو 1.40 دولار، أي 7% من مخرج قيمته 20 دولاراً. هذا ليس توقعاً ولا حداً أدنى مفروضاً. يفترض النموذج إدخالاً واحداً بلا باقٍ، ولا تجميع أو رعاية للرسوم، ومعدل رسوم مرجعياً مختاراً من بيانات 60 يوماً.</li>
+  </ul>
+
+  <h3>عمليتا انتقال، لا عملية واحدة</h3>
+  <p>تتعلق إعلانات الوصاية بـ<em>انكشاف المفاتيح</em>. تخفي عناوين كثيرة المفتاح العلني خلف تجزئة حتى تُنفق العملات. الانتقال إلى عنوان جديد قد يعيد هذا الإخفاء، لكنه لا يجعل التوقيع نفسه مقاوماً للكمّ. ويكشف الإنفاق المفتاح مجدداً.</p>
+  <p>التوقيعات المقترحة هي الانتقال الثاني. لا يزال Waystone مقترحاً، واحتياطيات SHRINCS اختيارية في تصميمه المنقّح. درست مراجعة Claude تصميم 7 كانون الأول الأقدم، لكن تحذيراتها عن القنوات والمحافظ الصلبة ومساحة الكتل تبقى مهمة حيثما تُستخدم تلك الاحتياطيات. لا شيء مما رُوجع هذا الأسبوع سياسة إجماع فعّالة.</p>
+
+  <h3>ماذا تفعل الآن</h3>
+  <ul>
+    <li><strong>استخدم عناوين جديدة وتجنّب إعادة الاستخدام.</strong> هذا يقلل انكشاف المفتاح العلني ضمن قواعد اليوم؛ وهو تنظيم مفيد، لا ترقية طارئة.</li>
+    <li><strong>اعرف ما تحتويه محفظتك فعلاً.</strong> قد يتكوّن الرصيد من مخرجات UTXO كثيرة. تُحسب الكلفة المستقبلية لكل معاملة إنفاق، لذلك لا تفترض أن مثال 7% ينطبق على رصيدك كله.</li>
+    <li><strong>لا تجمّع المخرجات بلا تفكير.</strong> الجمع الآن قد يقلل المدخلات مستقبلاً، لكنه يكلّف رسماً ويربط تواريخها. تحقق من العناوين وجرّب معاملة صغيرة أولاً.</li>
+    <li><strong>انتظر دعماً مراجَعاً من المحافظ.</strong> لا تخترع عنوان <code>bc1z</code> ولا تشترِ منتجاً لمجرد أنه يقول «مقاوم للكمّ». اسأل هل يخفي المفاتيح أم يغيّر التوقيعات أم يستخدم مجرد تسمية تسويقية.</li>
+  </ul>
+
+  <h3>فقرة لبنان</h3>
+  <p>الأرصدة الصغيرة ليست هامشاً في لبنان. رسم قدره 3,031 ساتوشي قد يكون مهماً حين تصل المدخرات على دفعات عبر المقايضة أو تحويلات العائلة. يتيح الحفظ الذاتي الانتقال بلا إذن مصرف، لكن لا مكتب مساعدة يعيد تجميعاً متعجلاً. تخص دراسة الرسوم إنفاقاً <em>لاحقاً</em> من العنوان المقترح؛ أما التحويل الأول إليه فيستخدم شروط الإنفاق الحالية. لا تدفع رسماً حقيقياً الآن لأن عنواناً صحفياً جعل تقديراً مستقبلياً يبدو فورياً.</p>
+
+  <h3>الخلاصة</h3>
+  <p>الإشارة هذا الأسبوع كانت الهندسة، لا النعي. استخدمت شركات الوصاية احتياطاً موجوداً، وهاجم الباحثون التصميم قبل تفعيله، وأظهر تحليل الكلفة صغار الحائزين في جدل تهيمن عليه أرقام الخزائن الضخمة. لم يعد سؤال الكمّ للبيتكوين مجرد «أي منحنى؟» بل أيضاً «من يستطيع تحمّل كلفة التوقيع؟»</p>
+  <p><em>المصادر: <a href="https://bitcoinmagazine.com/news/bitgo-btgo-publishes-post-quantum-roadmap">Bitcoin Magazine عن خارطة BitGo</a>؛ <a href="https://bitcoinmagazine.com/news/anthropics-claude-publishes-notes">Bitcoin Magazine عن مراجعة Claude</a>؛ <a href="https://delvingbitcoin.org/t/how-much-of-the-utxo-set-could-pay-for-its-own-shrincs-spend/3977">تحليل Faycal لكلفة مخرجات UTXO</a>؛ <a href="https://www.coindesk.com/tech/2026/12/24/a-proposed-bitcoin-quantum-fix-could-take-more-than-1-of-small-balances-in-fees">CoinDesk عن تقدير رسوم الأرصدة الصغيرة</a>.</em></p>
+</div>
+<div class="back-row"><a class="back" href="../">← Back to all posts</a></div>
+<footer><div class="foot-inner">
+  <div>Bitcoin du Liban — Beirut · education only, never financial advice · by Marco</div>
+  <div><a href="../digests.html">Monthly digests</a> · <a href="../about.html">About</a> ·
+  <a href="https://www.instagram.com/bitcoinduliban/">Instagram</a> ·
+  <a href="https://www.youtube.com/c/BitcoinduLiban">YouTube</a> ·
+  <a href="https://btcmarco.com/">Marco's site — btcmarco.com</a></div>
+</div></footer>
+<script src="../app.js"></script>
+</body>
+</html>
